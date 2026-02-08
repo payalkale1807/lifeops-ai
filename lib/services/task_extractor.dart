@@ -1,48 +1,17 @@
 import '../models/task.dart';
 
 class TaskExtractor {
-  static List<Task> extract(String text) {
-    final lines = text
-        .split(RegExp(r'[.\n]'))
-        .map((e) => e.trim())
-        .where((e) => e.isNotEmpty)
-        .toList();
+  static Task extract(String text) {
+    final lower = text.toLowerCase();
 
-    return lines.map(_parseLine).toList();
-  }
+    TaskCategory category = TaskCategory.personal;
 
-  static Task _parseLine(String line) {
-    final lower = line.toLowerCase();
-
-    String category = "Personal";
-    if (lower.contains("assignment") || lower.contains("exam")) {
-      category = "Study";
+    if (lower.contains("study") || lower.contains("exam")) {
+      category = TaskCategory.study;
     } else if (lower.contains("meeting") || lower.contains("office")) {
-      category = "Work";
-    } else if (lower.contains("bill") || lower.contains("pay")) {
-      category = "Finance";
+      category = TaskCategory.work;
     }
 
-    String? due;
-    if (lower.contains("today")) due = "Today";
-    if (lower.contains("tomorrow")) due = "Tomorrow";
-    if (lower.contains("friday")) due = "Friday";
-    if (lower.contains("am") || lower.contains("pm")) {
-      final match = RegExp(r'\d{1,2}\s?(am|pm)').firstMatch(lower);
-      if (match != null) due = match.group(0);
-    }
-
-    /*return Task(
-      title: line,
-      category: category,
-      due: due,
-    );*/
-
-    return Task(
-      title: line,
-      category: category,
-      due: due,
-    );
-
+    return Task(title: text, category: category);
   }
 }

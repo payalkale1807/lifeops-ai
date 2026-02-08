@@ -144,9 +144,6 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 */
 
-
-
-
 /*import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -381,22 +378,6 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -621,13 +602,6 @@ class ProfileScreen extends StatelessWidget {
   @override Widget build(BuildContext c) => const Center(child: Text("Profile"));
 }
 */
-
-
-
-
-
-
-
 
 /*import 'dart:io';
 import 'package:flutter/material.dart';
@@ -1004,18 +978,7 @@ class ProfileScreen extends StatelessWidget {
 }
 */
 
-
-
-
-
-
-
-
-
-
-
-
-import 'dart:convert';
+/*import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -1501,4 +1464,285 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext c) =>
       const Center(child: Text("Profile"));
+}
+*/
+
+/*import 'package:flutter/material.dart';
+import 'state/task_store.dart';
+import 'services/notification_service.dart';
+import 'screens/home_screen.dart';
+import 'screens/tasks_screen.dart';
+import 'screens/notes_screen.dart';
+import 'screens/ai_chat_screen.dart';
+import 'screens/profile_screen.dart';
+import 'state/notes_store.dart';
+
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await TaskStore.init();
+  await NotificationService.init();
+  runApp(const LifeOpsApp());
+}
+
+class LifeOpsApp extends StatelessWidget {
+  const LifeOpsApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF6F7FB),
+        primaryColor: Colors.deepPurple,
+        fontFamily: 'Roboto',
+      ),
+      home: const MainShell(),
+    );
+  }
+}
+
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int index = 0;
+
+  final pages = const [
+    HomeScreen(),
+    TasksScreen(),
+    AIChatScreen(),
+    NotesScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: pages[index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: index,
+        onTap: (i) => setState(() => index = i),
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.deepPurple,
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.task), label: "Tasks"),
+          BottomNavigationBarItem(icon: Icon(Icons.smart_toy), label: "AI"),
+          BottomNavigationBarItem(icon: Icon(Icons.notes), label: "Notes"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+        ],
+      ),
+    );
+  }
+}
+*/
+
+/*import 'package:flutter/material.dart';
+import 'state/task_store.dart';
+
+import 'screens/home_screen.dart';
+import 'screens/tasks_screen.dart';
+import 'screens/notes_screen.dart';
+import 'screens/schedule_screen.dart';
+import 'screens/ai_chat_screen.dart';
+import 'screens/profile_screen.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await TaskStore.init(); // VERY IMPORTANT
+  runApp(const LifeOpsApp());
+}
+
+class LifeOpsApp extends StatelessWidget {
+  const LifeOpsApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'LifeOps AI',
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF6F7FB),
+        primaryColor: const Color(0xFF6C4AB6),
+        fontFamily: 'Roboto',
+        useMaterial3: true,
+      ),
+      home: const MainShell(),
+    );
+  }
+}
+
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int _index = 0;
+
+  final List<Widget> _screens = const [
+    HomeScreen(),
+    TasksScreen(),
+    AIScreen(),
+    NotesScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _screens[_index],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+            ),
+          ],
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _index,
+          onTap: (i) => setState(() => _index = i),
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: const Color(0xFF6C4AB6),
+          unselectedItemColor: Colors.grey,
+          showUnselectedLabels: true,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_rounded),
+              label: "Home",
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.checklist_rounded),
+              label: "Tasks",
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.smart_toy_rounded),
+              label: "AI",
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.notes_rounded),
+              label: "Notes",
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_rounded),
+              label: "Profile",
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+*/
+
+/*import 'package:flutter/material.dart';
+import 'state/task_store.dart';
+import 'screens/home_screen.dart';
+import  'state/schedule_store.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await TaskStore.loadTasks();
+  await TaskStore.loadNotes();
+  await ScheduleStore.loadEvents();
+
+  runApp(const LifeOpsApp());
+}
+
+class LifeOpsApp extends StatelessWidget {
+  const LifeOpsApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'LifeOps AI',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.deepPurple,
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+*/
+
+import 'package:flutter/material.dart';
+import 'screens/home_screen.dart';
+import 'screens/tasks_screen.dart';
+import 'screens/notes_screen.dart';
+import 'screens/schedule_screen.dart';
+import 'screens/ai_chat_screen.dart';
+import 'screens/profile_screen.dart';
+import 'state/task_store.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await TaskStore.init();
+  runApp(const LifeOpsApp());
+}
+
+class LifeOpsApp extends StatelessWidget {
+  const LifeOpsApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF6F6FA),
+        primaryColor: const Color(0xFF6C4AB6),
+        useMaterial3: true,
+      ),
+      home: const MainShell(),
+    );
+  }
+}
+
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int index = 0;
+
+  final screens = const [
+    HomeScreen(),
+    TasksScreen(),
+    AIChatScreen(),
+    NotesScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: screens[index],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: (i) => setState(() => index = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home), label: "Home"),
+          NavigationDestination(icon: Icon(Icons.check_circle), label: "Tasks"),
+          NavigationDestination(icon: Icon(Icons.auto_awesome), label: "AI"),
+          NavigationDestination(icon: Icon(Icons.notes), label: "Notes"),
+          NavigationDestination(icon: Icon(Icons.person), label: "Profile"),
+        ],
+      ),
+    );
+  }
 }
